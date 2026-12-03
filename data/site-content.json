@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-03",
+    "version": "3.1"
+  },
+  "contact": {
+    "phone": "+61497777704",
+    "phoneDisplay": "0497 777 704",
+    "whatsapp": "https://wa.me/61497777704",
+    "email": "mohit@tayofinancebrokers.com.au",
+    "hours": "Monday to Friday, 8:30 AM - 6:00 PM AEST (after-hours by appointment)",
+    "serviceArea": "Sydney HQ · Central Coast · Hornsby · Australia-wide",
+    "bookingUrl": "/book-appointment/",
+    "gaId": ""
+  },
+  "hero": {
+    "kicker": "One of Australia's Most Awarded Brokers",
+    "headline": "Finance Solutions for Everyday Australians",
+    "lead": "From First Homes to Complex Lending Scenarios"
+  },
+  "broker": {
+    "name": "Mohit Lal Pradhan",
+    "role": "Principal Broker",
+    "awards": "MPA named Mohit among Australia’s Top 100 Mortgage Brokers in 2022 and 2026. He won Broker of the Year for Productivity at the 2023 Australian Mortgage Awards and multiple other national awards.",
+    "bio": "Mohit brings more than 10 years of Australian finance and broking experience. He has worked across nearly 3,000 loan scenarios and built relationships with over 30 banks and lenders. His experience spans self-employed borrowers, expats, foreign income, adverse credit, unusual securities, construction, commercial, trust and self-managed super fund lending.",
+    "photoUrl": "/media/6ZS06ETTV7ADYMGQ7IY5DXJOS.webp"
+  },
+  "lenders": [
+    "CBA",
+    "Westpac",
+    "NAB",
+    "ANZ",
+    "Macquarie Bank",
+    "ING",
+    "Suncorp Bank",
+    "Bankwest",
+    "St.George",
+    "Bank of Melbourne",
+    "ME Bank",
+    "Adelaide Bank",
+    "Athena",
+    "Pepper Money",
+    "Liberty Financial",
+    "La Trobe Financial",
+    "Resimac",
+    "Firstmac",
+    "AMP Bank",
+    "BOQ",
+    "Great Southern Bank",
+    "Heritage Bank",
+    "Bendigo Bank",
+    "MyState Bank",
+    "+ 30+ Panel Lenders"
+  ],
+  "testimonials": [
+    {
+      "quote": "We have just re financed our home loan with the home loan Experts who are very professional and very helpful. This is the 2nd time using this company. We would recommend them to all of our friends and families especially Mohit, Rachana &Trisha. Well done team , you’ve done it again 5 ⭐️ to you all . Tracy and Mathew 👍",
+      "author": "Tracy Kennedy",
+      "date": ""
+    },
+    {
+      "quote": "Good work kusum ghale; much appreciated for the help and prompt communication when required. Also, Mohit as always the best in the business.",
+      "author": "Isha Karki",
+      "date": ""
+    },
+    {
+      "quote": "We found Mohit, Nistha and Trisha through friends who highly recommended them, and we’re so glad we did! They were amazing throughout our home loan journey. So patient, kind and understanding, and always on top of everything. They replied so quickly, kept following up and showed us options we didn’t even know we needed. We felt really looked after from start to finish. Nothing ever felt like too much trouble, and we could tell they really cared. We’re very happy customers and would happily recommend them to others too! 👍👍👍",
+      "author": "Marrisa Phoan",
+      "date": ""
+    }
+  ],
+  "showCaseStudies": true,
+  "caseStudies": [
+    {
+      "tag": "Worked example · First home",
+      "title": "First home buyer, Western Sydney - approved on a 10% deposit",
+      "challenge": "LMI quotes varied widely between lenders and one major bank requested additional genuine savings history.",
+      "solution": "Compared the 30+ lender panel on LMI pricing as well as rate and matched the borrower to a flexible lender.",
+      "outcome": "Pre-approval issued in 4 business days with LMI roughly $6,000 lower than the initial bank quote."
+    },
+    {
+      "tag": "Worked example · Self-employed",
+      "title": "Contractor on a 14-month ABN - low-doc pathway structured cleanly",
+      "challenge": "Major banks required two full years of finalised tax returns.",
+      "solution": "Packaged an alt-doc structure using BAS statements, 12 months of business bank statements, and an accountant letter.",
+      "outcome": "Approved at a competitive mainstream-tier rate with a clear upgrade path to full-doc pricing."
+    },
+    {
+      "tag": "Worked example · Refinance",
+      "title": "Couple paying 6.7% - refinanced to 5.9% without resetting their term",
+      "challenge": "Initial refinance offer reset the loan back to 30 years, hiding extra lifetime interest.",
+      "solution": "Matched remaining 21-year term, factored ~$890 switching costs, and verified a 5-month break-even.",
+      "outcome": "Saved approximately $240/month immediately while avoiding decades of compounded interest."
+    }
+  ],
+  "compliance": {
+    "licenseeName": "TAYO Finance Brokers",
+    "abn": "90 703 196 874",
+    "aclNumber": "517192",
+    "crnNumber": "540505",
+    "creditGuideUrl": "/disclosures/",
+    "afcaMemberNumber": "",
+    "idrContact": "mohit@tayofinancebrokers.com.au"
+  }
+}

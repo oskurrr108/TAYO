@@ -1,0 +1,9 @@
+{
+  "name": "tayo-finance-brokers-replica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local replica of tayofinancebrokers.com.au",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

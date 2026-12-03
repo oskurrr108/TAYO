@@ -1,0 +1,957 @@
+/* TAYO Finance Brokers - Enhanced Visual System, 3D Interactions & v3 Conversion Tools */
+
+:root {
+  --tayo-navy: #151E3A;
+  --tayo-navy-deep: #0D1429;
+  --tayo-mint: #EDF3F2;
+  --tayo-card: #FFFFFF;
+  --tayo-gold: #D8C08A;
+  --tayo-gold-ink: #8E691B;
+  --tayo-clay: #B14E22;
+  --tayo-clay-d: #8F3D18;
+  --tayo-ink: #111827;
+  --tayo-muted: #475569;
+  --tayo-border: rgba(21, 30, 58, 0.12);
+}
+
+/* Accessible skip link & WCAG 2.2 AA focus rings */
+.tayo-skip {
+  position: fixed;
+  left: -9999px;
+  top: 12px;
+  z-index: 10050;
+  background: var(--tayo-navy);
+  color: #ffffff !important;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--tayo-gold);
+}
+.tayo-skip:focus { left: 16px; }
+
+:focus-visible {
+  outline: 2px solid var(--tayo-clay) !important;
+  outline-offset: 3px !important;
+}
+
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Top reading progress bar */
+.tayo-top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--tayo-gold), var(--tayo-clay));
+  z-index: 10001;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Header refinement (never set transform/backdrop-filter on header itself so fixed .side-menu drawer isn't trapped) */
+header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.side-menu {
+  background-color: #151E3A !important;
+  z-index: 10002 !important;
+}
+
+/* Interactive 3D Hero Split Stage */
+.tayo-hero-3d-section {
+  background: radial-gradient(circle at 80% 30%, rgba(45, 76, 138, 0.35), transparent 55%),
+              linear-gradient(135deg, #0b1122 0%, #151E3A 55%, #19264a 100%) !important;
+}
+.hbv-overlay {
+  background: linear-gradient(90deg, rgba(11, 17, 34, 0.88) 0%, rgba(16, 24, 48, 0.72) 55%, rgba(11, 17, 34, 0.56) 100%) !important;
+}
+.tayo-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.75rem;
+  align-items: center;
+}
+@media (max-width: 991px) {
+  .tayo-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.tayo-scene-stage {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  background: radial-gradient(circle at 50% 40%, #1b284d 0%, #0b1124 85%);
+  border: 1px solid rgba(216, 192, 138, 0.28);
+  box-shadow: 0 28px 65px rgba(4, 8, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+@media (max-width: 767px) {
+  .tayo-scene-stage {
+    height: 380px;
+  }
+}
+@media (max-width: 575px) {
+  .tayo-scene-badge {
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    font-size: 0.66rem;
+  }
+  .tayo-scene-hotspot {
+    top: 10px;
+    right: 10px;
+    padding: 4px 9px;
+    font-size: 0.68rem;
+  }
+  .tayo-scene-hud {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 6px;
+  }
+  .tayo-hud-btn {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
+}
+
+#scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tayo-scene-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: rgba(11, 17, 34, 0.76);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(216, 192, 138, 0.35);
+  color: #F7F2E9;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.tayo-scene-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tayo-gold);
+  box-shadow: 0 0 8px var(--tayo-gold);
+}
+
+.tayo-scene-hotspot {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(237, 243, 242, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF !important;
+  font-size: 0.78rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.tayo-scene-hotspot:hover {
+  background: var(--tayo-gold);
+  color: #151E3A !important;
+  transform: translateY(-1px);
+}
+
+.tayo-scene-hud {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.tayo-scene-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: auto;
+}
+.tayo-hud-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 17, 34, 0.78);
+  backdrop-filter: blur(8px);
+  color: #EDF3F2;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.tayo-hud-btn:hover,
+.tayo-hud-btn.is-active {
+  background: var(--tayo-gold);
+  border-color: var(--tayo-gold);
+  color: #151E3A;
+}
+
+/* Primary elevated pill / CTA buttons inside new interactive tools */
+.tayo-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--tayo-navy);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--tayo-navy);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none !important;
+}
+.tayo-btn-solid:hover {
+  background: #22305b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(21, 30, 58, 0.22);
+}
+.tayo-btn-clay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--tayo-clay);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--tayo-clay);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none !important;
+}
+.tayo-btn-clay:hover {
+  background: var(--tayo-clay-d);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(177, 78, 34, 0.3);
+}
+.tayo-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--tayo-navy) !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--tayo-navy);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  text-decoration: none !important;
+}
+.tayo-btn-outline:hover {
+  background: var(--tayo-navy);
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+/* Interactive 3D perspective tilt cards across site */
+.tayo-3d-tilt {
+  position: relative;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.tayo-3d-tilt:hover {
+  box-shadow: 0 18px 40px rgba(21, 30, 58, 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tayo-3d-tilt { transform: none !important; transition: none !important; }
+}
+
+.review-outer,
+.recent-article-outer-card,
+.statsbar-col,
+.tayo-v3-calc,
+.tayo-pro-card,
+.tayo-outcome-card,
+.tayo-step-card,
+.tayo-comp-card {
+  position: relative;
+}
+
+.review-outer {
+  background: #ffffff;
+  border: 1px solid rgba(21, 30, 58, 0.08);
+  padding: 1.75rem;
+  height: 100%;
+  box-shadow: 0 8px 24px rgba(21, 30, 58, 0.05);
+}
+
+.recent-article-outer-card {
+  background: #ffffff;
+  border: 1px solid rgba(21, 30, 58, 0.08);
+  padding: 1.25rem;
+  height: 100%;
+  box-shadow: 0 6px 20px rgba(21, 30, 58, 0.04);
+}
+
+/* Signature kicker + groundline + breadcrumbs */
+.tayo-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tayo-navy);
+}
+.tayo-groundline {
+  width: 60px;
+  height: 3px;
+  margin: 10px 0 18px;
+  background: linear-gradient(90deg, var(--tayo-navy) 0 62%, var(--tayo-gold) 62% 100%);
+}
+.tayo-crumbs-bar {
+  background: var(--tayo-mint);
+  border-bottom: 1px solid rgba(21, 30, 58, 0.08);
+}
+nav.tayo-crumbs {
+  padding: 0.8rem 0;
+  font-size: 0.85rem;
+  color: var(--tayo-muted);
+}
+nav.tayo-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav.tayo-crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+  opacity: 0.55;
+}
+nav.tayo-crumbs a {
+  color: var(--tayo-navy);
+  font-weight: 500;
+}
+
+/* v3 Interactive Calculators */
+.tayo-v3-calc {
+  background: #ffffff;
+  border: 1px solid rgba(21, 30, 58, 0.12);
+  border-top: 3px solid var(--tayo-navy);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 12px 32px rgba(21, 30, 58, 0.06);
+}
+.tayo-v3-calc .fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.tayo-v3-calc .fields.cols3 { grid-template-columns: repeat(3, 1fr); }
+.tayo-v3-calc .fields.cols2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 991px) {
+  .tayo-v3-calc .fields, .tayo-v3-calc .fields.cols3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+  .tayo-v3-calc .fields, .tayo-v3-calc .fields.cols3, .tayo-v3-calc .fields.cols2 { grid-template-columns: 1fr; }
+}
+.tayo-v3-calc label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tayo-muted);
+  margin-bottom: 6px;
+}
+.tayo-v3-calc input,
+.tayo-v3-calc select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(21, 30, 58, 0.22);
+  background: #fdfefe;
+  font-size: 1rem;
+  color: var(--tayo-ink);
+}
+.tayo-v3-calc input:focus,
+.tayo-v3-calc select:focus {
+  border-color: var(--tayo-navy);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(21, 30, 58, 0.12);
+}
+.tayo-v3-calc .result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-top: 1px dashed rgba(21, 30, 58, 0.2);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+}
+.tayo-v3-calc .result-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-end;
+}
+.tayo-v3-calc .big {
+  font-family: var(--H1_Font_Desktop), Manrope, sans-serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--tayo-navy);
+  line-height: 1.05;
+}
+.tayo-v3-calc .med {
+  font-family: var(--H2_Font_Desktop), Manrope, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--tayo-ink);
+  line-height: 1.1;
+}
+.tayo-v3-calc .biglabel {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tayo-muted);
+  margin-top: 5px;
+  font-weight: 700;
+}
+.tayo-v3-calc .side {
+  font-size: 0.94rem;
+  color: #334155;
+  max-width: 520px;
+}
+
+/* Principal vs Interest breakdown bar */
+.tayo-bar {
+  width: 100%;
+  height: 13px;
+  background: var(--tayo-mint);
+  overflow: hidden;
+  display: flex;
+  margin: 14px 0 8px;
+  border: 1px solid rgba(21, 30, 58, 0.15);
+}
+.tayo-bar .bar-p { background: var(--tayo-navy); height: 100%; transition: width 0.28s ease; }
+.tayo-bar .bar-i { background: var(--tayo-clay); height: 100%; transition: width 0.28s ease; }
+.tayo-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--tayo-muted);
+}
+.tayo-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.tayo-legend .lg-p::before { background: var(--tayo-navy); }
+.tayo-legend .lg-i::before { background: var(--tayo-clay); }
+.tayo-fine {
+  font-size: 0.84rem;
+  color: var(--tayo-muted);
+  line-height: 1.55;
+  margin-top: 14px;
+}
+
+/* Amortisation & comparison tables */
+.tayo-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+.tayo-table th,
+.tayo-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(21, 30, 58, 0.12);
+}
+.tayo-table th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tayo-navy);
+  background: var(--tayo-mint);
+}
+.tayo-table td.num,
+.tayo-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tayo-table tr:hover td { background: rgba(237, 243, 242, 0.55); }
+.tayo-verdict {
+  margin: 1rem 0 0.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--tayo-mint);
+  border-left: 4px solid var(--tayo-navy);
+  color: var(--tayo-ink);
+  font-size: 0.96rem;
+}
+
+/* Worked Client Outcomes & 4-Step Process */
+.tayo-outcome-card,
+.tayo-step-card,
+.tayo-pro-card,
+.tayo-comp-card {
+  background: #ffffff;
+  border: 1px solid rgba(21, 30, 58, 0.1);
+  padding: 1.75rem;
+  height: 100%;
+  box-shadow: 0 8px 26px rgba(21, 30, 58, 0.05);
+}
+.tayo-step-num {
+  font-family: var(--H1_Font_Desktop), Manrope, sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--tayo-navy);
+  opacity: 0.25;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.tayo-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--tayo-mint);
+  color: var(--tayo-navy);
+  margin-bottom: 10px;
+}
+
+/* Multi-Step Strategy Call Funnel (v3) */
+.tayo-ms {
+  background: linear-gradient(145deg, #151E3A 0%, #0e162e 100%);
+  color: #EDF3F2;
+  padding: 2.25rem;
+  border: 1px solid rgba(216, 192, 138, 0.28);
+  box-shadow: 0 24px 48px rgba(10, 16, 36, 0.28);
+}
+.tayo-ms h2,
+.tayo-ms h3 { color: #FFFFFF; }
+.tayo-ms p { color: #CBD5E1; }
+.tayo-ms .tayo-step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.tayo-ms .tayo-step-count {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tayo-gold);
+  font-weight: 700;
+}
+.tayo-ms .tayo-dots { display: flex; gap: 8px; }
+.tayo-ms .tayo-dots span {
+  width: 34px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.tayo-ms .tayo-dots span.on { background: var(--tayo-gold); }
+.tayo-ms .tayo-opt {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  color: #F8FAFC;
+  font-size: 0.98rem;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.tayo-ms .tayo-opt:hover,
+.tayo-ms .tayo-opt.selected {
+  border-color: var(--tayo-gold);
+  background: rgba(216, 192, 138, 0.14);
+}
+.tayo-ms .tayo-opt input {
+  margin-right: 11px;
+  accent-color: var(--tayo-gold);
+}
+.tayo-ms .tayo-ms-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 640px) {
+  .tayo-ms .tayo-ms-row { grid-template-columns: 1fr; }
+}
+.tayo-ms .tayo-cond-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 16px;
+  margin: 16px 0;
+}
+.tayo-ms .tayo-cond-title {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tayo-gold);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.tayo-ms label.field-lbl,
+.tayo-ms form label.f-lbl {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #CBD5E1;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+.tayo-ms input[type="text"],
+.tayo-ms input[type="email"],
+.tayo-ms input[type="tel"],
+.tayo-ms select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.98rem;
+}
+.tayo-ms select option {
+  background: #151E3A;
+  color: #FFFFFF;
+}
+.tayo-ms .tayo-sum {
+  background: rgba(216, 192, 138, 0.12);
+  border: 1px dashed rgba(216, 192, 138, 0.55);
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  color: #F8FAFC;
+}
+.tayo-ms .tayo-sum strong { color: var(--tayo-gold); }
+.tayo-ms .tayo-navbtns {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tayo-ms .tayo-back {
+  background: none;
+  border: none;
+  color: #CBD5E1;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.tayo-ms .tayo-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.84rem;
+  color: #CBD5E1;
+  cursor: pointer;
+}
+.tayo-ms .tayo-consent input {
+  margin-top: 4px;
+  accent-color: var(--tayo-gold);
+}
+.tayo-ms .tayo-sec-note {
+  font-size: 0.78rem;
+  color: #E2E8F0;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 10px 12px;
+  margin-top: 12px;
+}
+.tayo-ms .tayo-ms-err {
+  color: #FED7AA;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* Inline Property Report Card */
+.tayo-report-box {
+  background: #ffffff;
+  border: 1px solid rgba(21, 30, 58, 0.12);
+  border-top: 3px solid var(--tayo-clay);
+  padding: 2rem;
+  height: 100%;
+  box-shadow: 0 12px 30px rgba(21, 30, 58, 0.05);
+}
+.tayo-report-box label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tayo-muted);
+  margin-bottom: 5px;
+}
+.tayo-report-box input[type="text"],
+.tayo-report-box input[type="email"] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(21, 30, 58, 0.22);
+}
+
+/* Mobile quick-contact bottom bar */
+.tayo-mob-bar {
+  display: none;
+}
+@media (max-width: 768px) {
+  body { padding-bottom: 70px !important; }
+  .tayo-mob-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 8px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9998;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(21, 30, 58, 0.14);
+    padding: 10px 12px;
+    box-shadow: 0 -6px 24px rgba(13, 20, 41, 0.12);
+  }
+  .tayo-mob-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+  }
+  .tayo-mob-bar .mb-call { background: var(--tayo-navy); color: #FFFFFF !important; }
+  .tayo-mob-bar .mb-wa { background: var(--tayo-mint); color: var(--tayo-navy) !important; border: 1px solid rgba(21, 30, 58, 0.18); }
+  .tayo-mob-bar .mb-book { background: var(--tayo-clay); color: #FFFFFF !important; }
+}
+
+/* ---- Original Site Weakness Fixes & Visual Elevation ---- */
+.lead-editorial {
+  font-size: 1.12rem;
+  line-height: 1.72;
+  color: #334155;
+  max-width: 72ch;
+}
+
+.statsbar-section {
+  border-top: 2px solid rgba(216, 192, 138, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 3.25rem !important;
+  padding-bottom: 3.25rem !important;
+}
+.statsbar-section .section-heading-group {
+  margin-bottom: 1.5rem;
+}
+.statsbar-section .statsbar-value {
+  color: var(--tayo-gold);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.statsbar-section .statsbar-label {
+  color: rgba(237, 243, 242, 0.88);
+  font-size: 0.94rem;
+}
+
+/* Service & Card framing fix */
+.card-standard {
+  background: #ffffff;
+  border: 1px solid rgba(21, 30, 58, 0.08);
+  padding: 16px;
+}
+
+/* Hydrated Lender Panel Dual-Track Architectural Marquee (unhide hidden original .logos-section) */
+section.logos-section,
+.logos-section {
+  display: block !important;
+  padding-top: var(--Section_Padding_Y) !important;
+  padding-bottom: var(--Section_Padding_Y) !important;
+}
+.scrolling-logos-outer {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.tayo-lender-marquee {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0.75rem 0;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.tayo-lender-track {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: max-content;
+  animation: tayoMarquee 36s linear infinite;
+}
+.tayo-lender-marquee:hover .tayo-lender-track {
+  animation-play-state: paused;
+}
+.tayo-lender-chip {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 158px;
+  padding: 13px 18px;
+  background: #ffffff;
+  border: 1px solid rgba(21, 30, 58, 0.12);
+  border-top: 2px solid var(--tayo-navy);
+  box-shadow: 0 6px 18px rgba(21, 30, 58, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tayo-lender-chip:hover {
+  transform: translateY(-2px);
+  border-top-color: var(--tayo-gold);
+  box-shadow: 0 12px 24px rgba(21, 30, 58, 0.1);
+}
+.tayo-lender-name {
+  font-family: var(--H1_Font_Desktop), Manrope, sans-serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--tayo-navy);
+  line-height: 1.2;
+}
+.tayo-lender-tier {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tayo-gold-ink);
+  margin-top: 4px;
+}
+@keyframes tayoMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tayo-lender-marquee {
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .tayo-lender-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .tayo-lender-chip[data-marquee-dup="1"] {
+    display: none;
+  }
+}
+
+/* Service & Suburb Hero Request-a-Callback Frosted Glass Card Upgrade */
+.ph-imgcb-codeblock-frame {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(21, 30, 58, 0.14);
+  border-top: 3px solid var(--tayo-gold);
+  box-shadow: 0 24px 55px rgba(10, 16, 36, 0.34);
+  padding: 1.5rem 1.25rem;
+}
+.ph-imgcb-codeblock-frame .ir-med-text {
+  color: var(--tayo-navy) !important;
+  font-weight: 700;
+}
+.ph-imgcb-codeblock-frame .question-text {
+  color: #334155 !important;
+  font-weight: 600;
+}
+.ph-imgcb-codeblock-frame .form-control,
+.ph-imgcb-codeblock-frame .custom-select {
+  border: 1px solid rgba(21, 30, 58, 0.24) !important;
+  background-color: #ffffff !important;
+  color: var(--tayo-ink) !important;
+}
+[data-iris-id] .button-outer .btn.btn-primary,
+.ph-imgcb-codeblock-frame .btn.btn-primary {
+  background-color: var(--tayo-navy) !important;
+  border-color: var(--tayo-navy) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 12px 20px !important;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+[data-iris-id] .button-outer .btn.btn-primary:hover,
+.ph-imgcb-codeblock-frame .btn.btn-primary:hover {
+  background-color: var(--tayo-clay) !important;
+  border-color: var(--tayo-clay) !important;
+  transform: translateY(-1px);
+}
+
+/* Services list interactive row refinement */
+.services-list-row {
+  padding-left: 14px;
+  padding-right: 14px;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease, border-left-color 0.2s ease, transform 0.2s ease;
+}
+.services-list-row:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-left-color: var(--tayo-gold);
+}
+
+/* Contextual Service / Suburb / Blog Interactive Conversion Bridge */
+.tayo-svc-bridge {
+  background: linear-gradient(135deg, #151E3A 0%, #101933 100%);
+  color: #EDF3F2;
+  padding: 2.5rem 2.25rem;
+  border: 1px solid rgba(216, 192, 138, 0.3);
+  border-top: 3px solid var(--tayo-gold);
+  box-shadow: 0 20px 44px rgba(13, 20, 41, 0.16);
+}
+.tayo-svc-bridge h2,
+.tayo-svc-bridge h3 {
+  color: #ffffff;
+}
+.tayo-svc-bridge p {
+  color: #CBD5E1;
+}
+@media (max-width: 767px) {
+  .tayo-svc-bridge {
+    padding: 1.75rem 1.35rem;
+  }
+}

@@ -1,0 +1,83 @@
+/*
+ * The Typekit service used to deliver this font or fonts for use on websites
+ * is provided by Adobe and is subject to these Terms of Use
+ * http://www.adobe.com/products/eulas/tou_typekit. For font license
+ * information, see the list below.
+ *
+ * itc-avant-garde-gothic-pro:
+ *   - http://typekit.com/eulas/00000000000000007735ba14
+ *   - http://typekit.com/eulas/00000000000000007735ba1d
+ *   - http://typekit.com/eulas/00000000000000007735ba1e
+ *   - http://typekit.com/eulas/0000000000000000775aa96b
+ *   - http://typekit.com/eulas/0000000000000000775aa96c
+ *   - http://typekit.com/eulas/0000000000000000775aa96e
+ *   - http://typekit.com/eulas/0000000000000000775aa96f
+ *   - http://typekit.com/eulas/0000000000000000775aa974
+ *   - http://typekit.com/eulas/0000000000000000775aa970
+ *   - http://typekit.com/eulas/0000000000000000775aa972
+ *
+ * © 2009-2026 Adobe Systems Incorporated. All Rights Reserved.
+ */
+/*{"last_published":"2026-09-22 04:37:25 UTC"}*/
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-n7.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:700;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-n3.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-n5.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-i5.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:500;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-n1.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:100;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-i1.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:100;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-i6.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:600;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-i7.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:700;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-i3.woff2") format("woff2");
+font-display:auto;font-style:italic;font-weight:300;font-stretch:normal;
+}
+
+@font-face {
+font-family:"itc-avant-garde-gothic-pro";
+src:url("/assets/webfonts/itc-avant-garde-n6.woff2") format("woff2");
+font-display:auto;font-style:normal;font-weight:600;font-stretch:normal;
+}
+
+.tk-itc-avant-garde-gothic-pro { font-family: "itc-avant-garde-gothic-pro",sans-serif; }
