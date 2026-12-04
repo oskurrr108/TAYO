@@ -1016,7 +1016,11 @@
       ["kicker", "headline", "lead"].forEach(function (k) {
         if (!data.hero[k]) return;
         document.querySelectorAll('[data-cms="hero.' + k + '"]').forEach(function (el) {
-          el.textContent = data.hero[k];
+          var nextVal = String(data.hero[k]).trim();
+          var curVal = (el.getAttribute("aria-label") || el.textContent || "").trim();
+          if (curVal !== nextVal) {
+            el.textContent = data.hero[k];
+          }
         });
       });
     }

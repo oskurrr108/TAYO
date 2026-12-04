@@ -2,12 +2,16 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { execFileSync } = require("child_process");
 const { URL, URLSearchParams } = require("url");
+const { createChatbot } = require("./lib/chatbot-engine");
 
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
 const LEADS_FILE = path.join(DATA_DIR, "leads.json");
 const CONTENT_FILE = path.join(DATA_DIR, "site-content.json");
+const CHATBOT_KB_FILE = path.join(DATA_DIR, "chatbot-kb.json");
+const CHATBOT_BUILDER = path.join(ROOT, "scripts", "build-chatbot-kb.js");
 const HOST = process.env.HOST || "127.0.0.1";
 const PORT = parseInt(process.env.PORT || "4173", 10);
 const ADMIN_PASSWORD = process.env.TAYO_ADMIN_PASSWORD || "tayo-demo-admin-2026";
@@ -16,6 +20,31 @@ const SESSION_SECRET = crypto.createHash("sha256").update(ADMIN_PASSWORD).digest
 const RATE_WINDOW_MS = 600 * 1000;
 const RATE_MAX = 15;
 const rateBuckets = new Map();
+const CHAT_RATE_WINDOW_MS = 60 * 1000;
+const CHAT_RATE_MAX = 60;
+const chatRateBuckets = new Map();
+
+function ensureChatbotKnowledgeBase() {
+  try {
+    const contentMtime = fs.existsSync(CONTENT_FILE) ? fs.statSync(CONTENT_FILE).mtimeMs : 0;
+    const kbMtime = fs.existsSync(CHATBOT_KB_FILE) ? fs.statSync(CHATBOT_KB_FILE).mtimeMs : 0;
+    if ((!kbMtime || kbMtime < contentMtime) && fs.existsSync(CHATBOT_BUILDER)) {
+      console.log("[chatbot] Refreshing knowledge base from site content...");
+      execFileSync(process.execPath, [CHATBOT_BUILDER], { cwd: ROOT, stdio: "inherit" });
+    }
+  } catch (err) {
+    console.warn("[chatbot] Knowledge base refresh skipped:", err.message);
+  }
+}
+
+let tayoChatbot = null;
+try {
+  ensureChatbotKnowledgeBase();
+  tayoChatbot = createChatbot(CHATBOT_KB_FILE);
+  console.log(`[chatbot] Ready: ${tayoChatbot.chunkCount} knowledge chunks across ${tayoChatbot.pageCount} pages.`);
+} catch (err) {
+  console.warn("[chatbot] Assistant unavailable:", err.message);
+}
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -466,6 +495,18 @@ function isRateLimited(ip) {
   return false;
 }
 
+function isChatRateLimited(ip) {
+  const now = Date.now();
+  const prev = (chatRateBuckets.get(ip) || []).filter((t) => now - t < CHAT_RATE_WINDOW_MS);
+  if (prev.length >= CHAT_RATE_MAX) {
+    chatRateBuckets.set(ip, prev);
+    return true;
+  }
+  prev.push(now);
+  chatRateBuckets.set(ip, prev);
+  return false;
+}
+
 function signSession(ts) {
   const sig = crypto.createHmac("sha256", SESSION_SECRET).update(String(ts)).digest("hex");
   return `${ts}.${sig}`;
@@ -603,6 +644,55 @@ document.getElementById("saveBtn").addEventListener("click", async () => {
 }
 
 async function handleTayoApi(req, res, pathname, reqUrl) {
+  if (req.method === "POST" && pathname === "/tayo-api/chat") {
+    const ip = clientIp(req);
+    if (isChatRateLimited(ip)) {
+      sendJson(res, 429, {
+        ok: false,
+        error: "You've sent quite a few questions. Please wait a moment, or call the team on 0497 777 704."
+      });
+      return true;
+    }
+
+    const raw = await parseBody(req);
+    if (Buffer.byteLength(raw, "utf8") > 16000) {
+      sendJson(res, 413, { ok: false, error: "Message too large." });
+      return true;
+    }
+
+    const body = parseFormOrJson(raw, req.headers["content-type"] || "");
+    const message = String(body.message || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+    if (!message) {
+      sendJson(res, 400, { ok: false, error: "Please type a question." });
+      return true;
+    }
+    if (message.length > 600) {
+      sendJson(res, 400, { ok: false, error: "Please keep your question under 600 characters." });
+      return true;
+    }
+    if (!tayoChatbot) {
+      sendJson(res, 503, {
+        ok: false,
+        error: "The assistant is temporarily unavailable. Please call TAYO on 0497 777 704 or book an appointment online."
+      });
+      return true;
+    }
+
+    const page = typeof body.page === "string" && body.page.startsWith("/") ? body.page.slice(0, 160) : "";
+    const result = tayoChatbot.answer(message, { page });
+    result.page = page;
+    sendJson(res, 200, result);
+    return true;
+  }
+
+  if (req.method === "GET" && pathname === "/tayo-api/chat-status") {
+    sendJson(res, 200, {
+      ok: !!tayoChatbot,
+      ...(tayoChatbot ? tayoChatbot.meta : {})
+    });
+    return true;
+  }
+
   if (req.method === "POST" && pathname === "/tayo-api/lead") {
     const ip = clientIp(req);
     if (isRateLimited(ip)) {
@@ -700,6 +790,13 @@ th{background:#f8fafc;text-transform:uppercase;font-size:.74rem;letter-spacing:.
     obj.meta = obj.meta || {};
     obj.meta.updatedAt = new Date().toISOString().slice(0, 10);
     atomicWriteJson(CONTENT_FILE, obj);
+    try {
+      ensureChatbotKnowledgeBase();
+      tayoChatbot = createChatbot(CHATBOT_KB_FILE);
+      console.log("[chatbot] Knowledge base retrained after content update.");
+    } catch (err) {
+      console.warn("[chatbot] Retrain failed, keeping previous knowledge base:", err.message);
+    }
     sendJson(res, 200, { ok: true, updatedAt: obj.meta.updatedAt });
     return true;
   }

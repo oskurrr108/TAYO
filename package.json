@@ -4,6 +4,7 @@
   "private": true,
   "description": "Local replica of tayofinancebrokers.com.au",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "train-chat": "node scripts/build-chatbot-kb.js"
   }
 }
