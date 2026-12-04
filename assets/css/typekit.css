@@ -22,61 +22,61 @@
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-n7.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-n7.woff2") format("woff2");
 font-display:auto;font-style:normal;font-weight:700;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-n3.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-n3.woff2") format("woff2");
 font-display:auto;font-style:normal;font-weight:300;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-n5.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-n5.woff2") format("woff2");
 font-display:auto;font-style:normal;font-weight:500;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-i5.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-i5.woff2") format("woff2");
 font-display:auto;font-style:italic;font-weight:500;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-n1.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-n1.woff2") format("woff2");
 font-display:auto;font-style:normal;font-weight:100;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-i1.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-i1.woff2") format("woff2");
 font-display:auto;font-style:italic;font-weight:100;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-i6.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-i6.woff2") format("woff2");
 font-display:auto;font-style:italic;font-weight:600;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-i7.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-i7.woff2") format("woff2");
 font-display:auto;font-style:italic;font-weight:700;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-i3.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-i3.woff2") format("woff2");
 font-display:auto;font-style:italic;font-weight:300;font-stretch:normal;
 }
 
 @font-face {
 font-family:"itc-avant-garde-gothic-pro";
-src:url("/assets/webfonts/itc-avant-garde-n6.woff2") format("woff2");
+src:url("../webfonts/itc-avant-garde-n6.woff2") format("woff2");
 font-display:auto;font-style:normal;font-weight:600;font-stretch:normal;
 }
 

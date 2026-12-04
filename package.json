@@ -5,6 +5,7 @@
   "description": "Local replica of tayofinancebrokers.com.au",
   "scripts": {
     "start": "node server.js",
-    "train-chat": "node scripts/build-chatbot-kb.js"
+    "train-chat": "node scripts/build-chatbot-kb.js",
+    "fix-pages": "node scripts/fix-github-pages.js"
   }
 }

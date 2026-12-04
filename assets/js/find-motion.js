@@ -2,6 +2,21 @@
 (function () {
   "use strict";
 
+  var SITE_ROOT = (function () {
+    var el = document.currentScript;
+    if (!el) {
+      var scripts = document.getElementsByTagName("script");
+      for (var i = scripts.length - 1; i >= 0; i--) {
+        if (/\/assets\/js\//.test(scripts[i].src || "")) {
+          el = scripts[i];
+          break;
+        }
+      }
+    }
+    var match = el && el.src ? el.src.match(/^(.*\/)assets\/js\/[^\/?#]+/) : null;
+    return match ? match[1] : "/";
+  })();
+
   var header = document.querySelector("[data-fre-header]");
   var lastScrollY = window.scrollY || 0;
 
@@ -469,7 +484,7 @@
         return;
       }
       if (fMsg) fMsg.textContent = "Sending request...";
-      fetch("/tayo-api/lead", {
+      fetch(SITE_ROOT + "tayo-api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

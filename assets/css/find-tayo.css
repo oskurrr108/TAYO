@@ -7,7 +7,7 @@
   font-weight: 400 700;
   font-stretch: 100%;
   font-display: swap;
-  src: url("/assets/fonts/instrument-sans.woff2") format("woff2");
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
 }
 
 @font-face {
@@ -15,7 +15,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/assets/fonts/lora.woff2") format("woff2");
+  src: url("../fonts/lora.woff2") format("woff2");
 }
 
 :root {

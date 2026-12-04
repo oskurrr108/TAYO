@@ -1,4 +1,19 @@
 (function (window, document) {
+  var SITE_ROOT = (function () {
+    var el = document.currentScript;
+    if (!el) {
+      var scripts = document.getElementsByTagName("script");
+      for (var i = scripts.length - 1; i >= 0; i--) {
+        if (/\/assets\/js\//.test(scripts[i].src || "")) {
+          el = scripts[i];
+          break;
+        }
+      }
+    }
+    var match = el && el.src ? el.src.match(/^(.*\/)assets\/js\/[^\/?#]+/) : null;
+    return match ? match[1] : "/";
+  })();
+
   function buildIframe(parent, url, resize) {
     if (!parent) return;
     parent.innerHTML = "";
@@ -9,7 +24,7 @@
     wrap.style.width = "100%";
 
     var iframe = document.createElement("iframe");
-    var src = "/calendly-embed/?url=" + encodeURIComponent(url || "https://calendly.com/mohit-tayofinancebrokers/30min");
+    var src = SITE_ROOT + "calendly-embed/?url=" + encodeURIComponent(url || "https://calendly.com/mohit-tayofinancebrokers/30min");
     iframe.src = src;
     iframe.title = "Calendly Scheduling Page";
     iframe.style.width = "100%";
@@ -42,7 +57,7 @@
       this.showPopupWidget(options && options.url);
     },
     showPopupWidget: function (url) {
-      window.location.href = "/book-appointment/";
+      window.location.href = SITE_ROOT + "book-appointment/";
     },
     closePopupWidget: function () {}
   };

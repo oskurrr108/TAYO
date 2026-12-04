@@ -6,7 +6,7 @@
   font-style: normal;
   font-weight: 300 800;
   font-display: swap;
-  src: url("/assets/fonts/vensa-inter.woff2") format("woff2");
+  src: url("../fonts/vensa-inter.woff2") format("woff2");
 }
 
 @font-face {
@@ -14,7 +14,7 @@
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url("/assets/fonts/vensa-roboto-condensed.woff2") format("woff2");
+  src: url("../fonts/vensa-roboto-condensed.woff2") format("woff2");
 }
 
 :root {
@@ -41,7 +41,7 @@ html { font-size: 16px; scroll-behavior: smooth; background: var(--v-void); }
 body {
   margin: 0;
   background-color: var(--v-void);
-  background-image: linear-gradient(180deg, rgba(11,11,14,0.88), rgba(28,13,14,0.92)), url("/assets/img/bg-pattern.png");
+  background-image: linear-gradient(180deg, rgba(11,11,14,0.88), rgba(28,13,14,0.92)), url("../img/bg-pattern.png");
   background-size: auto, 120px 120px;
   color: var(--v-white);
   font-family: var(--font-inter);
@@ -183,7 +183,7 @@ button { font: inherit; color: inherit; }
 .v-nav-drawer {
   position: fixed; inset: 0; z-index: 2000;
   background-color: #060608;
-  background-image: radial-gradient(circle at 75% 30%, rgba(225,1,26,0.18), transparent 55%), linear-gradient(180deg, rgba(6,6,8,0.97), rgba(6,6,8,0.99)), url("/assets/img/bg-pattern.png");
+  background-image: radial-gradient(circle at 75% 30%, rgba(225,1,26,0.18), transparent 55%), linear-gradient(180deg, rgba(6,6,8,0.97), rgba(6,6,8,0.99)), url("../img/bg-pattern.png");
   color: var(--v-white);
   display: flex; flex-direction: column; justify-content: space-between;
   padding: 28px 40px 36px; overflow-y: auto;

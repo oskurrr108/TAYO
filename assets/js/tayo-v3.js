@@ -2,12 +2,34 @@
 (function () {
   "use strict";
 
+  var SITE_ROOT = (function () {
+    var el = document.currentScript;
+    if (!el) {
+      var scripts = document.getElementsByTagName("script");
+      for (var i = scripts.length - 1; i >= 0; i--) {
+        if (/\/assets\/js\//.test(scripts[i].src || "")) {
+          el = scripts[i];
+          break;
+        }
+      }
+    }
+    var match = el && el.src ? el.src.match(/^(.*\/)assets\/js\/[^\/?#]+/) : null;
+    return match ? match[1] : "/";
+  })();
+
+  function siteUrl(url) {
+    var value = String(url || "").trim();
+    if (!value) return SITE_ROOT;
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return value;
+    return SITE_ROOT + value.replace(/^\.?\//, "");
+  }
+
   var TAYO = {
     phone: "+61497777704",
     phoneDisplay: "0497 777 704",
     whatsapp: "https://wa.me/61497777704",
     email: "mohit@tayofinancebrokers.com.au",
-    bookingUrl: "/book-appointment/",
+    bookingUrl: SITE_ROOT + "book-appointment/",
     gaId: ""
   };
 
@@ -829,7 +851,7 @@
       };
 
       try {
-        var r = await fetch("/tayo-api/lead", {
+        var r = await fetch(SITE_ROOT + "tayo-api/lead", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body)
@@ -847,7 +869,7 @@
             bookingDateLabel: state.booking.dateLabel || ""
           }));
         } catch (_) {}
-        location.href = "/thank-you/?type=enquiry";
+        location.href = SITE_ROOT + "thank-you/?type=enquiry";
       } catch (_) {
         btn.disabled = false;
         btn.textContent = "Send my request";
@@ -914,7 +936,7 @@
       };
 
       try {
-        var r = await fetch("/tayo-api/lead", {
+        var r = await fetch(SITE_ROOT + "tayo-api/lead", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body)
@@ -927,7 +949,7 @@
             suburb: suburb
           }));
         } catch (_) {}
-        location.href = "/thank-you/?type=report";
+        location.href = SITE_ROOT + "thank-you/?type=report";
       } catch (_) {
         btn.disabled = false;
         btn.textContent = "Send me the report";
@@ -990,7 +1012,7 @@
   async function hydrateCMS() {
     var data = null;
     for (var i = 0; i < 2; i++) {
-      var url = i === 0 ? "/tayo-api/content" : "/data/site-content.json";
+      var url = SITE_ROOT + (i === 0 ? "tayo-api/content" : "data/site-content.json");
       try {
         var r = await fetch(url, { cache: "no-cache" });
         if (r.ok) { data = await r.json(); break; }
@@ -1002,7 +1024,7 @@
       if (data.contact.phone) TAYO.phone = data.contact.phone;
       if (data.contact.phoneDisplay) TAYO.phoneDisplay = data.contact.phoneDisplay;
       if (data.contact.email) TAYO.email = data.contact.email;
-      if (data.contact.bookingUrl) TAYO.bookingUrl = data.contact.bookingUrl;
+      if (data.contact.bookingUrl) TAYO.bookingUrl = siteUrl(data.contact.bookingUrl);
       if (data.contact.gaId) TAYO.gaId = data.contact.gaId;
       document.querySelectorAll('[data-cms="hours"]').forEach(function (el) {
         if (data.contact.hours) el.textContent = data.contact.hours;
