@@ -6,6 +6,12 @@
   "scripts": {
     "start": "node server.js",
     "train-chat": "node scripts/build-chatbot-kb.js",
-    "fix-pages": "node scripts/fix-github-pages.js"
+    "fix-pages": "node scripts/fix-github-pages.js",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy . --project-name tayo"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }

@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers static-assets configuration.
+  // The site is plain HTML/CSS/JS, so no build step is required: Wrangler
+  // uploads the repository root as static assets and serves it at the edge.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tayo",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

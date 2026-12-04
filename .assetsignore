@@ -1,0 +1,13 @@
+# Keep server-side and tooling files out of the public asset upload.
+.git/
+server.js
+lib/
+scripts/
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+wrangler.jsonc
+.assetsignore
+node_modules/
+.wrangler/
